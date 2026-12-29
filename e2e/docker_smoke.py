@@ -80,6 +80,10 @@ class Compose:
         assert self.api("/ready") == {"status": "ok"}
         with urlopen(self.url, timeout=5) as response:
             assert b'id="root"' in response.read()
+        for asset in ("/favicon.png", "/financas-icon.png"):
+            with urlopen(self.url + asset, timeout=5) as response:
+                assert response.headers.get_content_type() == "image/png"
+                assert response.read(8) == b"\x89PNG\r\n\x1a\n"
 
 
 def main() -> None:

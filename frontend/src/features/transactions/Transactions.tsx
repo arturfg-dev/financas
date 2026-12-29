@@ -1,3 +1,4 @@
+import { DirectionIcon } from "@/components/DirectionIcon";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -401,25 +402,34 @@ export function Transactions() {
             onSubmit={form.handleSubmit(submit)}
             noValidate
           >
-            <div>
-              <label htmlFor="tx-kind">Tipo</label>
-              <select
-                id="tx-kind"
-                {...kindField}
-                onChange={(event) => {
-                  void kindField.onChange(event);
-                  setNewCategory(null);
-                  form.setValue("category", "");
-                  form.setValue("destination", "");
-                }}
-              >
+            <fieldset className="transaction-types form-wide">
+              <legend>Tipo de lançamento</legend>
+              <div className="transaction-type-options">
                 {Object.entries(kinds).map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
+                  <label
+                    className="transaction-type-option"
+                    key={value}
+                    data-kind={value}
+                  >
+                    <input
+                      type="radio"
+                      value={value}
+                      {...kindField}
+                      onChange={(event) => {
+                        void kindField.onChange(event);
+                        setNewCategory(null);
+                        form.setValue("category", "");
+                        form.setValue("destination", "");
+                      }}
+                    />
+                    <span className="transaction-type-label">
+                      <DirectionIcon kind={value} />
+                      {label}
+                    </span>
+                  </label>
                 ))}
-              </select>
-            </div>
+              </div>
+            </fieldset>
             <div>
               <label htmlFor="tx-amount">Valor em reais</label>
               <div className="money-field">
@@ -892,7 +902,10 @@ export function Transactions() {
                 {listing.data.items.map((item) => (
                   <li key={item.id}>
                     <div>
-                      <strong>{item.description}</strong>
+                      <strong className="transaction-title">
+                        <DirectionIcon kind={item.kind} />
+                        {item.description}
+                      </strong>
                       <span>
                         {item.transaction_date.split("-").reverse().join("/")} ·{" "}
                         {kinds[item.kind]} · {statuses[item.status]} ·{" "}
@@ -975,7 +988,10 @@ export function Transactions() {
                   {creditMatches.map(({ invoice, item }) => (
                     <li key={item.id}>
                       <div>
-                        <strong>{item.description}</strong>
+                        <strong className="transaction-title">
+                          <DirectionIcon kind="expense" />
+                          {item.description}
+                        </strong>
                         <span>
                           {invoice.card_name} · parcela {item.number}/
                           {item.installment_count} ·{" "}

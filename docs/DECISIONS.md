@@ -322,3 +322,7 @@ GET /api/v1/credit/purchases/{id}, POST /api/v1/credit/purchases/{id}/preview e 
 A raiz mantém README, AGENTS, o ponto de entrada SECURITY e os arquivos de execução. O conteúdo operacional e técnico fica em docs. Auditorias de etapas antigas ficam em docs/historico. Notas de sessões e prompts pessoais foram retirados da distribuição e preservados em cópia privada fora do repositório.
 
 O histórico local é consolidado em um commit inicial na branch main com o estado funcional revisado. A cópia de recuperação anterior permanece fora da árvore publicável. O mantenedor aprovou a licença MIT para esta distribuição. O copyright usa o nome do autor configurado no Git e o ano de 2026. Mudanças futuras de licença devem respeitar as permissões das versões já distribuídas e os direitos de terceiros. O documento SAAS_AWS.md é uma análise de evolução, sem implementação ou provisionamento AWS.
+
+## Marca e identificação de lançamentos
+
+A marca de carteira verde aparece na entrada da aplicação, no menu lateral e no favicon. No formulário, receita e despesa usam seleção por radios com sinais de mais verde e menos vermelho, ambos com contorno preto. A lista repete os símbolos junto às descrições. Cor e símbolo acompanham texto. As demais modalidades financeiras mantêm sua classificação. Ativos e decisões visuais estão em [Identidade visual](IDENTIDADE_VISUAL.md).

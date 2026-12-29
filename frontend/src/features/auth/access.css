@@ -354,3 +354,8 @@ html[data-private-hidden] body {
     padding: 18px;
   }
 }
+
+.entry .brand-icon {
+  width: 52px;
+  height: 52px;
+}

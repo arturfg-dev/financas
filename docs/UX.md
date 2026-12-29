@@ -187,3 +187,7 @@ Em Cartões e faturas, cada item oferece Editar compra. A edição altera descri
 Cartão, data, quantidade de parcelas, IDs e faturas atribuídas são preservados, inclusive parcelas movidas manualmente. Compras com parcelas canceladas ou com qualquer pagamento alocado são bloqueadas para preservar histórico. A categoria atual arquivada pode ser mantida. Uma nova categoria deve ser uma despesa ativa do titular.
 
 GET /api/v1/credit/purchases/{id}, POST /api/v1/credit/purchases/{id}/preview e PUT /api/v1/credit/purchases/{id} exigem sessão e propriedade. A gravação usa BEGIN IMMEDIATE, recalcula o impacto confirmado e rejeita alterações concorrentes. A prévia não grava dados. Após salvar, o frontend atualiza consultas financeiras. A edição não modifica a regra recorrente ou o cenário que originou a compra.
+
+## Marca e identificação de lançamentos
+
+A marca de carteira verde aparece na entrada da aplicação, no menu lateral e no favicon. No formulário, receita e despesa usam seleção por radios com sinais de mais verde e menos vermelho, ambos com contorno preto. A lista repete os símbolos junto às descrições. Cor e símbolo acompanham texto. As demais modalidades financeiras mantêm sua classificação. Ativos e decisões visuais estão em [Identidade visual](IDENTIDADE_VISUAL.md).

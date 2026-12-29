@@ -16,6 +16,7 @@
 - [Regras financeiras](DATA_MODEL.md)
 - [Modelagem física](MODELAGEM_BANCO_DE_DADOS.md)
 - [Experiência de uso](UX.md)
+- [Identidade visual e ativos](IDENTIDADE_VISUAL.md)
 - [Decisões](DECISIONS.md)
 - [Roadmap](ROADMAP.md)
 - [Publicação e histórico Git](PUBLICACAO.md)

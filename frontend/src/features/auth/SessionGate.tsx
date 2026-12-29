@@ -1,3 +1,4 @@
+import { Brand } from "@/components/Brand";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
 import { lazy, Suspense } from "react";
@@ -27,7 +28,7 @@ function Frame({ children }: { children: ReactNode }) {
     <main className="entry">
       <div className="entry-wrap">
         <div className="brand">
-          finanças<span>.</span>
+          <Brand />
         </div>
         <section className="entry-card">{children}</section>
       </div>

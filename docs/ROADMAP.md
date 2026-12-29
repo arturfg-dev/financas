@@ -240,3 +240,14 @@ Validação da edição de crédito em 2026-12-29 concluída. Passaram 121 teste
 - [ ] Configurar os controles do repositório GitHub.
 
 A revisão de publicação não reexecutou a suíte Firefox. A última execução de edição de crédito, registrada acima, passou com 13 E2E. A busca local por padrões de chaves, tokens e notas de sessão não encontrou ocorrências na árvore publicável revisada. Essa busca não equivale a uma auditoria exaustiva de segredos.
+
+## Identidade visual e sinais de lançamentos
+
+- [x] Ícone original de carteira verde com moeda, integrado à entrada e ao menu.
+- [x] Favicon PNG 32×32, ícone PNG 256×256 e suporte no build Docker.
+- [x] Receita com sinal de mais verde e despesa com menos vermelho, ambos com contorno preto, no seletor e na lista.
+- [x] Radios nativos com foco visível e rótulos textuais.
+- [x] Validação desktop e 360 px, 14 E2E e rechecagem final de cores e teclado.
+- [x] npm test com 11 testes, npm run lint, npm run format, npm run typecheck, npm run build, Ruff e teste Docker de ícones, persistência e restauração.
+
+As verificações usaram dados sintéticos. O backend financeiro não foi alterado. A origem da imagem e o prompt estão em IDENTIDADE_VISUAL.md.

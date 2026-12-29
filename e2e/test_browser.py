@@ -421,3 +421,69 @@ def test_edit_credit_purchase_and_preserve_payment_history(browser: Browser) -> 
     browser.button("Revisar edição da compra")
     browser.see("Compras com parcelas pagas ou canceladas")
     assert browser.api(f"/credit/purchases/{purchase}")["amount_minor"] == 40317
+
+
+def test_brand_and_income_expense_choices(browser: Browser) -> None:
+    skip_setup(browser)
+    seed_account(browser)
+    assert (
+        browser.js("return document.querySelector('.brand-icon').naturalWidth") == 256
+    )
+    assert (
+        browser.js(
+            "return document.querySelector('link[rel=icon]').getAttribute('href')"
+        )
+        == "/favicon.png"
+    )
+    assert browser.js(
+        "return (async()=> (await fetch('/favicon.png')).headers.get('content-type'))()"
+    ).startswith("image/png")
+    browser.visit("/transacoes#new-transaction")
+    browser.see("Tipo de lançamento")
+    assert browser.js(
+        "return document.querySelector('input[name=kind][value=expense]').checked"
+    )
+    browser.click('label[data-kind="income"]')
+    browser.see("Salvar receita")
+    browser.press("\ue012")
+    browser.see("Salvar despesa")
+    browser.press("\ue014")
+    browser.see("Salvar receita")
+    browser.fill("#tx-description", "Entrada sintética visual")
+    browser.fill("#tx-amount", "12,34")
+    browser.button("Salvar receita")
+    browser.see("Lançamento salvo.")
+    assert browser.api("/transactions")["items"][0]["kind"] == "income"
+    browser.visit("/transacoes#new-transaction")
+    browser.see("Tipo de lançamento")
+    browser.fill("#tx-description", "Saída sintética visual")
+    browser.fill("#tx-amount", "2,34")
+    browser.button("Salvar despesa")
+    browser.see("Lançamento salvo.")
+    browser.visit("/transacoes")
+    browser.see("Saída sintética visual")
+    assert (
+        browser.js(
+            "return [...document.querySelectorAll('.transaction-title .direction-icon')].map(e=>e.textContent).sort().join('')"
+        )
+        == "+−"
+    )
+    assert browser.api("/accounts")[0]["balance_minor"] == "101000"
+    assert browser.js("""
+        return ["income", "expense"].map(kind => {
+            const icon = document.querySelector(".transaction-title .direction-icon--" + kind);
+            const style = getComputedStyle(icon);
+            return [style.color, style.webkitTextStrokeColor];
+        });
+    """) == [
+        ["rgb(108, 219, 152)", "rgb(17, 17, 17)"],
+        ["rgb(242, 116, 116)", "rgb(17, 17, 17)"],
+    ]
+    browser.open_mobile("/transacoes#new-transaction")
+    browser.see("Tipo de lançamento")
+    browser.assert_mobile_width()
+    browser.click('label[data-kind="income"]')
+    browser.see("Salvar receita")
+    assert browser.js(
+        "return document.querySelector('input[name=kind][value=income]').checked"
+    )

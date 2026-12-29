@@ -47,7 +47,7 @@ summary:focus-visible,
   font-weight: 750;
   letter-spacing: -0.06em;
 }
-.brand span {
+.brand .brand-dot {
   color: #31966f;
 }
 .sidebar-caption {
@@ -567,5 +567,126 @@ td {
   }
   #new-transaction .compact-form > div:has(.inline-category) {
     grid-column: 1 / -1;
+  }
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  vertical-align: middle;
+}
+.brand-icon {
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+.brand-name {
+  white-space: nowrap;
+}
+span.direction-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 32px;
+  margin: 0;
+  flex: 0 0 auto;
+  font:
+    900 34px/1 Arial,
+    sans-serif;
+  -webkit-text-stroke: 1px #111;
+  paint-order: stroke fill;
+}
+.direction-icon.direction-icon--income {
+  color: #6cdb98;
+}
+.direction-icon.direction-icon--expense {
+  color: #f27474;
+}
+.transaction-types {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.transaction-types legend {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.transaction-type-options {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.transaction-type-option {
+  position: relative;
+  grid-column: span 2;
+  min-width: 0;
+  cursor: pointer;
+}
+.transaction-type-option:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.transaction-type-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.transaction-type-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  height: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 13px;
+  text-align: center;
+}
+.transaction-type-option:nth-child(-n + 2) .transaction-type-label {
+  font-size: 16px;
+  font-weight: 650;
+}
+.transaction-type-option input:checked + .transaction-type-label {
+  border-color: var(--accent);
+  background: #edf5ef;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.transaction-type-option[data-kind="expense"]
+  input:checked
+  + .transaction-type-label {
+  border-color: #a83d3d;
+  background: #fff0ef;
+  box-shadow: inset 0 0 0 1px #a83d3d;
+}
+.transaction-type-option input:focus-visible + .transaction-type-label {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.transaction-type-option:hover .transaction-type-label {
+  border-color: var(--soft);
+}
+.category-list .transaction-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.transaction-title .direction-icon {
+  width: 23px;
+  height: 25px;
+  font-size: 26px;
+}
+@media (max-width: 480px) {
+  .transaction-type-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .transaction-type-option {
+    grid-column: span 2;
+  }
+  .transaction-type-option:nth-child(-n + 2) {
+    grid-column: span 1;
   }
 }

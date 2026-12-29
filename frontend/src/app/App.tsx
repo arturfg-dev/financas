@@ -1,3 +1,4 @@
+import { Brand } from "@/components/Brand";
 import { useQuery } from "@tanstack/react-query";
 import { lazy, Suspense } from "react";
 import {
@@ -120,7 +121,7 @@ export function App({ person }: { person: Identity }) {
       <header className="sidebar">
         <div className="sidebar-top">
           <Link className="brand" to="/">
-            finanças<span>.</span>
+            <Brand />
           </Link>
           <Link className="quick-add" to="/transacoes#new-transaction">
             + Lançar

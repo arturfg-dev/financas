@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${FINANCE_PORT:-8000}:8000"
+    volumes:
+      - finance-data:/app/data
+    environment:
+      FINANCE_ENV: ${FINANCE_ENV:-local}
+      FINANCE_ORIGIN: ${FINANCE_ORIGIN:-}
+      FINANCE_SESSION_IDLE_SECONDS: ${FINANCE_SESSION_IDLE_SECONDS:-86400}
+      FINANCE_SESSION_ABSOLUTE_SECONDS: ${FINANCE_SESSION_ABSOLUTE_SECONDS:-604800}
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  finance-data:

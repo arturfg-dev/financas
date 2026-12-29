@@ -1,0 +1,12 @@
+services:
+  app:
+    environment:
+      FINANCE_ENV: production
+      FINANCE_ORIGIN: ${FINANCE_ORIGIN:?Defina uma origem HTTPS canônica}
+    volumes:
+      - type: bind
+        source: ${FINANCE_TLS_DIR:?Informe o diretório privado do certificado}
+        target: /run/tls
+        read_only: true
+        bind:
+          create_host_path: false
